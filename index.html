@@ -28,6 +28,7 @@
   --bg:#111317;--panel:#181b20;--sleeve:#1d2026;--ink:#eef0f3;--muted:#9aa0ab;--faint:#5c626d;--line:#2a2e36;
   --gold:#ddb64f;--have:#43c283;--dup:#7aa5ff;--res:#f0a53a;--sale:#ee6fc4;--accent:#43c283;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:28px 72px}
 button,input{font:inherit;color:inherit}
@@ -35,11 +36,12 @@ button,input{font:inherit;color:inherit}
 
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
 .eyebrow{font-family:var(--f-num);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--accent)}
-.binders{display:flex;gap:8px;margin-bottom:22px}
+.binders{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .binders button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px 7px 10px;font-family:var(--f-num);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--muted);cursor:pointer}
 .binders button i{width:14px;height:14px;border-radius:4px;background:var(--bc);opacity:.55}
 .binders button[aria-pressed="true"]{color:var(--ink);border-color:var(--bc);box-shadow:inset 0 0 0 1px var(--bc)}.binders button[aria-pressed="true"] i{opacity:1}
 :root[data-binder="bl"]{--accent:#c8102e}@media (prefers-color-scheme:dark){:root[data-binder="bl"]:not([data-theme="light"]){--accent:#ff5a68}}:root[data-theme="dark"][data-binder="bl"]{--accent:#ff5a68}:root[data-binder="bl"] .track i{background:#c8102e}
+:root[data-binder="mc"]{--accent:#5b2d9e}@media (prefers-color-scheme:dark){:root[data-binder="mc"]:not([data-theme="light"]){--accent:#b394ff}}:root[data-theme="dark"][data-binder="mc"]{--accent:#b394ff}:root[data-binder="mc"] .track i{background:var(--accent)}
 h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,6vw,64px);line-height:.9;margin:6px 0 0;text-transform:uppercase}
 .sub{font-size:13px;color:var(--muted);margin-top:8px}
 .prog{min-width:min(100%,320px);display:grid;gap:8px}
@@ -129,6 +131,35 @@ h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,6vw,64px);l
 .set .track{width:90px;height:4px}
 .set.done .cnt{color:var(--have)}
 .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:2px 16px 18px}
+.options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+#optSet[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.clubs.scroll{display:flex;overflow-x:auto;padding-bottom:4px}
+.clubs.scroll .club{flex:none;min-width:92px}
+.rows{padding:0 16px 10px}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.row.head{font-family:var(--f-num);font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--muted);padding:6px 0;border-top:0;gap:12px}
+.row.head .hb{width:24px;white-space:nowrap;overflow:visible}.row.head .hn{width:40px;margin-left:12px}.row.head .hv{margin-left:auto}
+.tick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;border:0;background:none;text-align:left;cursor:pointer}
+.tick .box{position:relative;width:24px;height:24px;flex:none;border:2px solid var(--faint);border-radius:6px;display:grid;place-items:center}
+.tick .box svg{width:16px;height:16px}
+.tick[aria-checked="true"] .box{background:var(--have);border-color:var(--have)}
+.tick .no{width:52px;flex:none;font-family:var(--f-display);font-weight:800;font-size:20px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.tick .who{min-width:0;display:grid;gap:1px}
+.tick .who b{font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.tick .who small{font-size:13px;line-height:1.3;color:var(--muted)}
+.tick .who small i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}
+.tick .rc{font-family:var(--f-num);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--gold);margin-left:6px}
+.tag{flex:none;margin-left:auto;font-family:var(--f-num);font-weight:700;font-size:13px;color:var(--dup)}
+.tag+.tag{margin-left:0}.tag.res{color:var(--res)}.tag.sale{color:var(--sale)}
+.ver{flex:none;max-width:38%;min-height:36px;border:1px dashed var(--line);background:none;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--muted);cursor:pointer;overflow-wrap:anywhere}
+.ver.filled{border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.vtag{position:absolute;left:6%;right:6%;top:52%;padding:2px 4px;border-radius:4px;background:#15171b;color:#fff;font-family:var(--f-num);font-weight:700;font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+dialog.note-box{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px;width:min(380px,calc(100% - 32px))}
+dialog.note-box::backdrop{background:rgba(0,0,0,.5)}
+.note-box form{display:grid;gap:12px}.note-box h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05}
+.note-box p{margin:0;font-size:14px;color:var(--muted)}
+.note-box input{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--sleeve);font-size:16px;min-width:0}
+.note-box .acts{display:flex;gap:8px;justify-content:flex-end}
 .empty{color:var(--muted);padding:40px 4px;text-align:center}
 .login{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;place-items:center;padding:24px}
 .login[hidden]{display:none}
@@ -156,29 +187,33 @@ h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,6vw,64px);l
 </style>
 
 <div class="wrap">
-  <nav class="binders" aria-label="Map"><button type="button" data-binder="pl" aria-pressed="true" style="--bc:#1f7a4d"><i></i>Premier League</button><button type="button" data-binder="bl" aria-pressed="false" style="--bc:#c8102e"><i></i>Bundesliga</button></nav>
+  <nav class="binders" aria-label="Map"><button type="button" data-binder="pl" aria-pressed="true" style="--bc:#1f7a4d"><i></i>Premier League</button><button type="button" data-binder="bl" aria-pressed="false" style="--bc:#c8102e"><i></i>Bundesliga</button><button type="button" data-binder="mc" aria-pressed="false" style="--bc:#5b2d9e"><i></i>Merlin UCC</button></nav>
   <header class="top">
     <div>
       <div class="eyebrow" id="eyebrow">Topps Flagship · Premier League 2026/27</div>
       <h1>Mijn binder</h1>
-      <div class="sub">Vault X 12-pocket Exo-Tec · 20 bladen · 480 vakken</div>
+      <div class="sub" id="sub">Vault X 12-pocket Exo-Tec · 20 bladen · 480 vakken</div>
     </div>
     <div class="prog">
-      <div class="big"><span id="gBind">0</span><small>/ <span id="gSlots">480</span> in de map</small></div>
+      <div class="big"><span id="gBind">0</span><small>/ <span id="gSlots">480</span> <span id="gUnit">in de map</span></small></div>
       <div class="track"><i id="gBar" style="width:0%"></i></div>
-      <div class="meta"><span><span id="gBase">0</span>/<span id="gBaseN">300</span> basis · <span id="gIns">0</span> inserts · <span id="gHits">0</span> hits · <span id="gSaleWrap" hidden><span id="gSale">0</span> te koop · </span><span id="gResWrap" hidden><span id="gRes">0</span> besteld · </span></span><span class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Laden…</span> · <button class="link" id="setPw" hidden>wachtwoord</button> · <button class="link" id="logout" hidden>uitloggen</button></span></div>
+      <div class="meta"><span><span id="gBase">0</span>/<span id="gBaseN">300</span> basis · <span id="gIns">0</span> inserts · <span id="gHitsWrap"><span id="gHits">0</span> hits · </span><span id="gSaleWrap" hidden><span id="gSale">0</span> te koop · </span><span id="gResWrap" hidden><span id="gRes">0</span> besteld · </span></span><span class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">Laden…</span> · <button class="link" id="setPw" hidden>wachtwoord</button> · <button class="link" id="logout" hidden>uitloggen</button></span></div>
     </div>
   </header>
 
   <div class="bar">
-    <nav class="tabs" role="tablist">
+    <nav class="tabs" role="tablist" id="tabsMain">
       <button class="tab" role="tab" id="tab-base" aria-selected="true" data-tab="base">Map<small id="tcBase"></small></button>
       <button class="tab" role="tab" id="tab-ins" aria-selected="false" data-tab="ins">Inserts<small id="tcIns"></small></button>
       <button class="tab" role="tab" id="tab-hits" aria-selected="false" data-tab="hits">Hits<small id="tcHits"></small></button>
     </nav>
+    <nav class="tabs" role="tablist" id="tabsList" hidden>
+      <button class="tab" role="tab" data-view="list" aria-selected="true">Lijst</button>
+      <button class="tab" role="tab" data-view="pages" aria-selected="false">Pagina's</button>
+    </nav>
   </div>
 
-  <div class="controls">
+  <div class="controls" id="controls">
     <input class="search" id="q" type="search" placeholder="Zoek speler, club of nummer" autocomplete="off">
     <div class="seg" role="group" aria-label="Toon">
       <button id="f-all" data-f="all" aria-pressed="true">Alles</button>
@@ -194,17 +229,36 @@ h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,6vw,64px);l
     <button class="ghost" id="copySale">Kopieer te koop</button>
   </div>
 
+  <div class="options" id="options" hidden>
+    <span id="perLabel">Vakken per pagina</span>
+    <div class="seg" role="group" aria-labelledby="perLabel">
+      <button type="button" data-per="0" aria-pressed="true">Nog geen</button>
+      <button type="button" data-per="4" aria-pressed="false">4</button>
+      <button type="button" data-per="9" aria-pressed="false">9</button>
+      <button type="button" data-per="12" aria-pressed="false">12</button>
+    </div>
+    <button type="button" class="ghost" id="optSet" aria-pressed="false"></button>
+  </div>
+  <div class="clubs" id="clubs"></div>
+  <section id="v-list" hidden><div class="sets" id="listSets"></div></section>
   <section id="v-base">
-    <div class="clubs" id="clubs"></div>
     <div class="plan" id="plan"></div>
     <div class="binder" id="binder"></div>
   </section>
   <section id="v-ins" hidden><div class="sets" id="insSets"></div></section>
   <section id="v-hits" hidden><div class="sets" id="hitSets"></div></section>
 
-  <p class="note">Tik op een kaart om hem af te vinken. Met "Besteld markeren" aan zet een tik een kaart die je mist op besteld; hij verdwijnt dan uit "Mist nog" en uit de mislijst, en het merkje gaat vanzelf weg als je hem later afvinkt. Alle dubbelen gelden als te koop. Met "Te koop markeren" aan zet een tik ook je laatste exemplaar te koop (€-merkje); vasthouden betekent verkocht: één exemplaar eraf. "Kopieer te koop" kopieert alles wat te koop staat. Met "Dubbelen tellen" aan telt een tik +1; rechtsklik of vasthouden haalt er één af. De indeling volgt de Vault X 12-pocket: 4 bij 3 per kant, eerst de basisset, daarna de insert-sets die in de map zitten, elke set begint op een nieuwe rij. <span id="noteBinder"></span> Bron: officiële Topps-checklist. De kaartjes zijn eigen typografische ontwerpen in clubkleuren, geen Topps-afbeeldingen.</p>
+  <p class="note">Tik op een kaart om hem af te vinken. Met "Besteld markeren" aan zet een tik een kaart die je mist op besteld; hij verdwijnt dan uit "Mist nog" en uit de mislijst, en het merkje gaat vanzelf weg als je hem later afvinkt. Alle dubbelen gelden als te koop. Met "Te koop markeren" aan zet een tik ook je laatste exemplaar te koop (€-merkje); vasthouden betekent verkocht: één exemplaar eraf. "Kopieer te koop" kopieert alles wat te koop staat. Met "Dubbelen tellen" aan telt een tik +1; rechtsklik of vasthouden haalt er één af. <span id="noteLayout">De indeling volgt de Vault X 12-pocket: 4 bij 3 per kant, eerst de basisset, daarna de insert-sets die in de map zitten, elke set begint op een nieuwe rij.</span> <span id="noteBinder"></span> Bron: officiële Topps-checklist. De kaartjes zijn eigen typografische ontwerpen in clubkleuren, geen Topps-afbeeldingen.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="note-box" id="noteBox" aria-labelledby="noteTitle">
+  <form id="noteForm">
+    <h2 id="noteTitle"></h2>
+    <p id="noteHelp">Welke versie heb je? Laat leeg voor de gewone versie.</p>
+    <input id="noteIn" maxlength="40" placeholder="Bijvoorbeeld Purple /75" autocomplete="off" aria-labelledby="noteTitle" aria-describedby="noteHelp">
+    <div class="acts"><button type="button" class="ghost" id="noteCancel">Annuleren</button><button type="submit" class="primary">Opslaan</button></div>
+  </form>
+</dialog>
 <div class="login" id="login" hidden>
   <form id="loginForm">
     <div class="eyebrow">Topps Flagship 2026/27</div>
@@ -2248,6 +2302,357 @@ const RAW_BL=`1~1~Chrislain Matsima~0~~~
 31~BCR-HK~Harry Kane~14~
 31~BCR-MO~Michael Olise~14~
 `;
+const RAW_MC=`1~1~Jan Oblak~3
+1~2~Eliesse Ben Seghir~4
+1~3~Reece James~6
+1~4~Antoine Semenyo~21
+1~5~Pedri~10
+1~6~Jonathan Tah~11
+1~7~Ramazan Bagdat~13~R
+1~8~Youssoufa Moukoko~9
+1~9~Mauro Icardi~17
+1~10~Viktor Gyökeres~1
+1~11~Loïs Openda~19
+1~12~Rayan Aït-Nouri~21
+1~13~Bradley Barcola~23
+1~14~Vitinha~23
+1~15~Chema Andrés~29~R
+1~16~Ricardo Horta~26
+1~17~Aleksa Damjanović~16~R
+1~18~Alessandro Buongiorno~28
+1~19~Ansu Fati~2
+1~20~Lautaro Martínez~12
+1~21~Petar Sučić~12~R
+1~22~Wisdom Mike~11~R
+1~23~Hugo Ekitike~20
+1~24~Nuno Mendes~23
+1~25~Bilal El Khannouss~29
+1~26~Romelu Lukaku~28
+1~27~Luka Zarić~16~R
+1~28~Ibrahim Maza~4
+1~29~Jobe Bellingham~5~R
+1~30~Gabriel Magalhães~1
+1~31~Liam Delap~6
+1~32~Jamal Musiala~11
+1~33~Dastan Satpayev~13~R
+1~34~John Mellberg~14~R
+1~35~Estêvão Willian~6~R
+1~36~Shumaira Mheuka~6~R
+1~37~Kai Havertz~1
+1~38~Angelo Stiller~29
+1~39~Jaydee Canvot~8~R
+1~40~Rasmus Højlund~28
+1~41~Rodrygo~25
+1~42~Dominik Szoboszlai~20
+1~43~Rodrigo Mendoza~3~R
+1~44~Tijjani Reijnders~21
+1~45~Kenan Yildiz~19
+1~46~Joane Gadou~14
+1~47~Aleksandar Stanković~7~R
+1~48~Federico Dimarco~12
+1~49~Clement Bischoff~14~R
+1~50~Azamat Tuyakbayev~13~R
+1~51~William Saliba~1
+1~52~Dro Fernández~23~R
+1~53~Maghnes Akliouche~2
+1~54~Ousmane Diallo~5~R
+1~55~Ferran Torres~10
+1~56~Harry Kane~11
+1~57~Denzel Dumfries~12
+1~58~Ismail Bekbolat~13~R
+1~59~Robert~9~R
+1~60~Rayan Cherki~21
+1~61~Désiré Doué~23
+1~62~Lennart Karl~11~R
+1~63~Rodrigo Zalazar~26
+1~64~Federico Valverde~25
+1~65~Lucas Ferreira~15~R
+1~66~Victor Ozhianvuna~27~R
+1~67~Marc Guéhi~21
+1~68~Scott McTominay~28
+1~69~Joshua Kimmich~11
+1~70~Martin Zubimendi~1
+1~71~Takumi Minamino~2
+1~72~Axel Tape~4~R
+1~73~Raphinha~10
+1~74~Eberechi Eze~1
+1~75~Finn Jeltsch~29~R
+1~76~Gabriel Moscardo~26~R
+1~77~Kevin de Bruyne~28
+1~78~Pio Esposito~12~R
+1~79~Luca Meirelles~15~R
+1~80~Álvaro Carreras~25
+1~81~Badredine Bouanani~29
+1~82~Bukayo Saka~1
+1~83~Nico Schlotterbeck~5
+1~84~Kerim Alajbegovic~14~R
+1~85~Reggie Walsh~6~R
+1~86~Max Dowman~1~R
+1~87~Lamine Yamal~10
+1~88~Vasilije Kostov~16~R
+1~89~Luis Díaz~11
+1~90~Nicolò Barella~12
+1~91~Mohamed Elyounoussi~9
+1~92~Joél Drakes-Thomas~8~R
+1~93~Kauã Elias~15~R
+1~94~Viktor Dadason~9~R
+1~95~João Aragão~26~R
+1~96~Dean Huijsen~25
+1~97~Abdoul Ouattara~24~R
+1~98~Senny Mayulu~23
+1~99~Ismaïla Sarr~8
+1~100~Trent Alexander-Arnold~25
+1~101~Jonathan David~19
+1~102~Karim Konaté~14
+1~103~Declan Rice~1
+1~104~João Pedro~6
+1~105~Alphonso Davies~11
+1~106~Mahmudu Bajo~16~R
+1~107~Mohamed Salah~20
+1~108~Warren Zaïre-Emery~23
+1~109~Mike Penders~24~R
+1~110~Mario Dorgeles~26~R
+1~111~Jean-Philippe Mateta~8
+1~112~Kylian Mbappé~25
+1~113~Graham Burke~27~R
+1~114~Lucas Høgsberg~24~R
+1~115~Rio Ngumoha~20~R
+1~116~Ousmane Dembélé~23
+1~117~Jérémy Doku~21
+1~118~Jeremie Frimpong~20
+1~119~Ismaël Bennacer~18
+1~120~Arda Ünyay~17~R
+1~121~Robert Lewandowski~10
+1~122~Martin Ødegaard~1
+1~123~Paul Pogba~2
+1~124~Christian Kofane~4~R
+1~125~Reigan Heskey~21~R
+1~126~Serhou Guirassy~5
+1~127~Carlos Forbs~7
+1~128~Michael Olise~11
+1~129~Marcus Thuram~12
+1~130~Marko Arnautović~16
+1~131~Cardoso Varela~18~R
+1~132~Victor Osimhen~17
+1~133~Virgil van Dijk~20
+1~134~Mahamadou Sangaré~21~R
+1~135~Omar Marmoush~21
+1~136~Deniz Undav~29
+1~137~Khvicha Kvaratskhelia~23
+1~138~Joaquín Panichelli~24~R
+1~139~Vini Jr.~25
+1~140~Isaque Silva~15~R
+1~141~Michael Noonan~27~R
+1~142~Adam Wharton~8
+1~143~Thiago Pitarch~25~R
+1~144~Sandro Vidigal~26~R
+1~145~Riccardo Calafiori~1
+1~146~Ademola Lookman~3
+1~147~Antoine Griezmann~3
+1~148~Stanis Idumbo~2~R
+1~149~Gessime Yassine~24~R
+1~150~Karim Adeyemi~5
+1~151~Moisés Caicedo~6
+1~152~Quentin Ndjantou~23~R
+1~153~Shandre Campbell~7~R
+1~154~Fermín López~10
+1~155~Aleksandar Pavlović~11
+1~156~Alessandro Bastoni~12
+1~157~Roberto Lopes~27~R
+1~158~Arda Güler~25
+1~159~Alisson Santana~15~R
+1~160~Mamadou Coulibaly~2~R
+1~161~Franco Mastantuono~25~R
+1~162~Jørgen Strand Larsen~8
+1~163~Emmanuel Emegha~24
+1~164~Jude Bellingham~25
+1~165~Julián Alvarez~3
+1~166~Enzo Fernández~6
+1~167~Marcus Rashford~10
+1~168~Álex Baena~3
+1~169~Stanislav Lobotka~28
+1~170~Martial Godo~24~R
+1~171~Nicolás González~3
+1~172~Ernest Poku~4~R
+1~173~Cole Palmer~6
+1~174~Christos Tzolis~7
+1~175~Mamadou Diakhon~7~R
+1~176~Dani Olmo~10
+1~177~Edmund Baidoo~14
+1~178~Leroy Sané~17
+1~179~Chris Richards~8
+1~180~Felix Nmecha~5
+1~181~Cody Gakpo~20
+1~182~Gleison Bremer~19
+1~183~Nicolas Jackson~11
+1~184~Serge Gnabry~11
+1~185~Frenkie de Jong~10
+1~186~İlkay Gündoğan~17
+1~187~Phil Foden~21
+1~188~Dion Beljo~18
+1~189~Alexander Isak~20
+1~190~Pau Cubarsí~10
+1~191~Francisco Conceição~19
+1~192~Weston McKennie~19
+1~193~Rodri~21
+1~194~Alexis Mac Allister~20
+1~195~Erling Haaland~21
+1~196~João Neves~23
+1~197~Florian Wirtz~20
+1~198~Miloš Kerkez~20
+1~199~Lazar Jovanović~29~R
+1~200~Sergi Domínguez~18
+2~EN-1~Cole Palmer~6
+2~EN-2~Raphinha~10
+2~EN-3~Michael Olise~11
+2~EN-4~Ousmane Dembélé~23
+2~EN-5~Florian Wirtz~20
+2~EN-6~Kenan Yildiz~19
+2~EN-7~Khvicha Kvaratskhelia~23
+2~EN-8~Vini Jr.~25
+2~EN-9~Rayan Cherki~21
+2~EN-10~Noni Madueke~1
+2~EN-11~Leroy Sané~17
+2~EN-12~Álex Baena~3
+2~EN-13~Maghnes Akliouche~2
+2~EN-14~Vasilije Kostov~16~R
+2~EN-15~Pedri~10
+2~EN-16~Nuno Mendes~23
+2~EN-17~Phil Foden~21
+2~EN-18~Ernest Poku~4~R
+2~EN-19~Quentin Ndjantou~23~R
+2~EN-20~Jobe Bellingham~5~R
+3~MN-1~Declan Rice~1
+3~MN-2~Ansu Fati~2
+3~MN-3~Giuliano Simeone~3
+3~MN-4~Axel Tape~4~R
+3~MN-5~Serhou Guirassy~5
+3~MN-6~João Pedro~6
+3~MN-7~Antoine Semenyo~21
+3~MN-8~Ferran Torres~10
+3~MN-9~Aleksandar Pavlović~11
+3~MN-10~Hakan Çalhanoğlu~12
+3~MN-11~Adam Wharton~8
+3~MN-12~Dastan Satpayev~13~R
+3~MN-13~Leroy Sané~17
+3~MN-14~Cardoso Varela~18~R
+3~MN-15~Francisco Conceição~19
+3~MN-16~Cody Gakpo~20
+3~MN-17~Tijjani Reijnders~21
+3~MN-18~Fermín López~10
+3~MN-19~Bradley Barcola~23
+3~MN-20~Joaquín Panichelli~24~R
+3~MN-21~Aurélien Tchouaméni~25
+3~MN-22~Michael Noonan~27~R
+3~MN-23~Jean-Philippe Mateta~8
+3~MN-24~Rasmus Højlund~28
+3~MN-25~Finn Jeltsch~29~R
+3~MN-26~Kai Havertz~1
+3~MN-27~Kauã Elias~15~R
+3~MN-28~Mario Dorgeles~26~R
+3~MN-29~João Neves~23
+3~MN-30~Chema Andrés~29~R
+4~AA-1~Marcel Desailly~0
+4~AA-2~Filippo Inzaghi~0
+4~AA-3~George Weah~0
+4~AA-4~Pep Guardiola~10
+4~AA-5~Dennis Bergkamp~1
+4~AA-6~Michael Laudrup~10
+4~AA-7~Ashley Cole~6
+4~AA-8~Mats Hummels~5
+4~AA-9~Luis Suárez~20
+4~AA-10~Roberto Baggio~19
+4~AA-11~Oliver Kahn~11
+4~AA-12~Gary Lineker~10
+4~AA-13~Edgar Davids~19
+4~AA-14~Esteban Cambiasso~12
+4~AA-15~Patrick Vieira~1
+4~AA-16~Leonardo Bonucci~19
+4~AA-17~Dimitar Berbatov~22
+4~AA-18~Paul Scholes~22
+4~AA-19~Luís Figo~25
+4~AA-20~Edinson Cavani~23
+4~AA-21~Toni Kroos~25
+4~AA-22~Marco Reus~5
+4~AA-23~Frank Lampard~6
+4~AA-24~Didier Deschamps~19
+4~AA-25~Mario Gómez~29
+5~NH-1~Lautaro Martínez~12
+5~NH-2~Raphinha~10
+5~NH-3~Weston McKennie~19
+5~NH-4~Takumi Minamino~2
+5~NH-5~Kang-In Lee~23
+5~NH-6~Luis Díaz~11
+5~NH-7~Federico Valverde~25
+5~NH-8~Bilal El Khannouss~29
+5~NH-9~Lamine Yamal~10
+5~NH-10~Kylian Mbappé~25
+5~NH-11~Virgil van Dijk~20
+5~NH-12~Harry Kane~11
+5~NH-13~Erling Haaland~21
+5~NH-14~Vitinha~23
+5~NH-15~Florian Wirtz~20
+5~NH-16~Kevin de Bruyne~28
+5~NH-17~Mohamed Salah~20
+5~NH-18~Scott McTominay~28
+5~NH-19~Jude Bellingham~25
+5~NH-20~João Neves~23
+5~NH-21~Bukayo Saka~1
+5~NH-22~Michael Olise~11
+5~NH-23~Julián Alvarez~3
+5~NH-24~Ismaïla Sarr~8
+5~NH-25~Folarin Balogun~2
+6~MG-1~Takumi Minamino~2
+6~MG-2~Paul Pogba~2
+6~MG-3~Gabriel Magalhães~1
+6~MG-4~Martin Ødegaard~1
+6~MG-5~Julián Alvarez~3
+6~MG-6~Antoine Semenyo~21
+6~MG-7~Christian Kofane~4~R
+6~MG-8~Shumaira Mheuka~6~R
+6~MG-9~Cole Palmer~6
+6~MG-10~Reggie Walsh~6~R
+6~MG-11~Mamadou Diakhon~7~R
+6~MG-12~Ademola Lookman~3
+6~MG-13~Dro Fernández~23~R
+6~MG-14~Marcus Rashford~10
+6~MG-15~Lamine Yamal~10
+6~MG-16~Lennart Karl~11~R
+6~MG-17~Harry Kane~11
+6~MG-18~Alessandro Bastoni~12
+6~MG-19~Lautaro Martínez~12
+6~MG-20~Kerim Alajbegovic~14~R
+6~MG-21~Clement Bischoff~14~R
+6~MG-22~Vasilije Kostov~16~R
+6~MG-23~Viktor Dadason~9~R
+6~MG-24~Victor Osimhen~17
+6~MG-25~Mauro Icardi~17
+6~MG-26~Kenan Yildiz~19
+6~MG-27~Serhou Guirassy~5
+6~MG-28~Jonathan David~19
+6~MG-29~Quentin Ndjantou~23~R
+6~MG-30~Florian Wirtz~20
+6~MG-31~Alexander Isak~20
+6~MG-32~Mohamed Salah~20
+6~MG-33~Omar Marmoush~21
+6~MG-34~Rayan Cherki~21
+6~MG-35~Viktor Gyökeres~1
+6~MG-36~Khvicha Kvaratskhelia~23
+6~MG-37~João Neves~23
+6~MG-38~Chris Richards~8
+6~MG-39~Joaquín Panichelli~24~R
+6~MG-40~Kylian Mbappé~25
+6~MG-41~Arda Güler~25
+6~MG-42~Trent Alexander-Arnold~25
+6~MG-43~Vini Jr.~25
+6~MG-44~Adam Wharton~8
+6~MG-45~Eberechi Eze~1
+6~MG-46~Hugo Ekitike~20
+6~MG-47~Ibrahim Maza~4
+6~MG-48~Isaque Silva~15~R
+6~MG-49~Victor Ozhianvuna~27~R
+6~MG-50~Lazar Jovanović~29~R
+`;
 // ---- twee mappen: elke map heeft zijn eigen checklist, clubs, sets en indeling ----
 const PL={id:"pl",name:"Premier League",eyebrow:"Topps Flagship · Premier League 2026/27",short:"Flagship PL 26/27",prefix:"",raw:RAW,baseN:300,insTo:26,
   SECS:["Future Stars","Base","Beast Mode","Nitro Boost","Flying the Flag","Stars of the Premier League","Retro Threads","8 Bit Ballers","Remember the Name","Chrome Classics","Gold Lion","True Gold Lion","Perfect 10","Vibes","Mayhem","On Fire","Golden Boot","Black Edge","Quasar","Billboard Material","Carpe Diem","Home Pitch","Perfect Storm","The Rise","All Kings","Ultra Beast Mode","Diamond Rookies","Chrome Classics Autographs","Perfect 10 Autographs","Vibes Autographs","Mayhem Autographs","On Fire Autographs","Golden Boot On-Card Autographs","Black Edge Autographs","Base Autographs","Future Stars Autographs","Stars of the PL Autographs","Dual Autographs","25 Years Champions Autographs","Marks of Excellence","Topps Autograph Relics","Premier Class Autograph Relics","Base Card Relics"],
@@ -2268,36 +2673,68 @@ const BL={id:"bl",name:"Bundesliga",eyebrow:"Topps Flagship · Bundesliga 2026/2
   FOIL:{"8": "silver", "9": "gold", "19": "gold", "18": "black"}, gold:[], black:[18, 28],
   BINDER_SETS:[2,3,4,5,6,7,8,17],
   note:"In de map: basisset, Matchwinner, Global Gladiators, Beast Mode, Stars of the Bundesliga, Vision, On Fire, Chrome Icons en Diamond Rookies. Wat ontbreekt koop ik los bij. De overige inserts verzamel ik niet en horen in toploaders."};
-const BINDERS={pl:PL,bl:BL};
+const MC={id:"mc",list:true,name:"Merlin UCC",eyebrow:"Topps Merlin · UEFA Club Competitions 2025/26",short:"Merlin UCC 25/26",prefix:"mc:",raw:RAW_MC,baseN:200,insTo:6,optional:6,
+  SECS:["","Base","Enchanting","Mystic Nights","Ageless Alchemy","National Heroes","Merlin's Gamers"],
+  TEAMS:[["AC Milan", "ACM", "#c8102e"], ["Arsenal FC", "ARS", "#e0202b"], ["AS Monaco", "ASM", "#d8232a"], ["Atlético de Madrid", "ATM", "#cb3524"], ["Bayer 04 Leverkusen", "B04", "#e32221"], ["Borussia Dortmund", "BVB", "#f2c500"], ["Chelsea FC", "CHE", "#1c4fb0"], ["Club Brugge", "BRU", "#1f6fb5"], ["Crystal Palace", "CRY", "#2f58a8"], ["F.C. Copenhagen", "FCK", "#2a5caa"], ["FC Barcelona", "BAR", "#a50044"], ["FC Bayern München", "FCB", "#dc052d"], ["FC Internazionale Milano", "INT", "#1a56a6"], ["FC Kairat Almaty", "KAI", "#e3b800"], ["FC Salzburg", "RBS", "#d2143a"], ["FC Shakhtar Donetsk", "SHK", "#f07c00"], ["FK Crvena Zvezda", "CZV", "#d4141c"], ["Galatasaray A.Ş.", "GAL", "#b3202c"], ["GNK Dinamo", "DIN", "#1d4f9e"], ["Juventus", "JUV", "#2a2a2a"], ["Liverpool FC", "LIV", "#c8102e"], ["Manchester City", "MCI", "#5aa6d9"], ["Manchester United", "MUN", "#d9291c"], ["Paris Saint-Germain", "PSG", "#1f3f77"], ["RC Strasbourg Alsace", "RCS", "#1b8fd0"], ["Real Madrid C.F.", "RMA", "#b8962e"], ["SC Braga", "SCB", "#cc2229"], ["Shamrock Rovers FC", "SHR", "#1d8a4a"], ["SSC Napoli", "NAP", "#1a8fd6"], ["VfB Stuttgart", "VFB", "#e32219"]],
+  KITS:[["#c8102e", "#ffffff", "plain", "#540613"], ["#e0202b", "#ffffff", "plain", "#5e0d12"], ["#d8232a", "#ffffff", "plain", "#5a0e11"], ["#cb3524", "#ffffff", "plain", "#55160f"], ["#e32221", "#ffffff", "plain", "#5f0e0d"], ["#f2c500", "#ffffff", "plain", "#655200"], ["#1c4fb0", "#ffffff", "plain", "#0b2149"], ["#1f6fb5", "#ffffff", "plain", "#0d2e4c"], ["#2f58a8", "#ffffff", "plain", "#132446"], ["#2a5caa", "#ffffff", "plain", "#112647"], ["#a50044", "#ffffff", "plain", "#45001c"], ["#dc052d", "#ffffff", "plain", "#5c0212"], ["#1a56a6", "#ffffff", "plain", "#0a2445"], ["#e3b800", "#ffffff", "plain", "#5f4d00"], ["#d2143a", "#ffffff", "plain", "#580818"], ["#f07c00", "#ffffff", "plain", "#643400"], ["#d4141c", "#ffffff", "plain", "#59080b"], ["#b3202c", "#ffffff", "plain", "#4b0d12"], ["#1d4f9e", "#ffffff", "plain", "#0c2142"], ["#2a2a2a", "#ffffff", "plain", "#111111"], ["#c8102e", "#ffffff", "plain", "#540613"], ["#5aa6d9", "#ffffff", "plain", "#25455b"], ["#d9291c", "#ffffff", "plain", "#5b110b"], ["#1f3f77", "#ffffff", "plain", "#0d1a31"], ["#1b8fd0", "#ffffff", "plain", "#0b3c57"], ["#b8962e", "#ffffff", "plain", "#4d3f13"], ["#cc2229", "#ffffff", "plain", "#550e11"], ["#1d8a4a", "#ffffff", "plain", "#0c391f"], ["#1a8fd6", "#ffffff", "plain", "#0a3c59"], ["#e32219", "#ffffff", "plain", "#5f0e0a"]],
+  AUTOS:new Set(),RELICS:new Set(),
+  SETCOL:{2:"#2e7d32",3:"#4a3f9e",4:"#a07a10",5:"#1f5fa8",6:"#c2185b"},
+  FOIL:{4:"gold"},gold:[],black:[],
+  BINDER_SETS:[2,3,4,5,6],
+  note:"Ik verzamel de gewone versie; een parallel mag als vervanger. Merlin's Gamers zit alleen in Value-boxen en telt alleen mee als je hem aanzet."};
+const BINDERS={pl:PL,bl:BL,mc:MC};
 let B=PL,SECS,TEAMS,KITS,AUTOS,RELICS,SETCOL,FOIL,BINDER_SETS,CARDS=[],BASE=[],INS=[],HITS=[],SLOTS=[],SIDE_OF={};
 function setColor(s){if(SETCOL[s])return SETCOL[s];if(B.gold.includes(s))return"#c9a227";if(B.black.includes(s))return"#111111";return AUTOS.has(s)?"#2b2f38":"#3a3f4a"}
 
 // ---- binder layout: 40 sides x 12 pockets (4 cols x 3 rows) ----
-const COLS=4, ROWS=3, PER=COLS*ROWS, SIDES=40;
+let COLS=4, PER=12, SIDES=40, layoutSig="";
+const CFG="%", FORMATS={4:2,9:3,12:4};
+const format=()=>FORMATS[owned[CFG+B.id+":per"]]?owned[CFG+B.id+":per"]:0;
+const optionalOn=()=>!!owned[CFG+B.id+":optional"];
+const signature=()=>B.list?format()+"|"+optionalOn():"";
 function loadBinder(id){B=BINDERS[id]||PL;({SECS,TEAMS,KITS,AUTOS,RELICS,SETCOL,FOIL,BINDER_SETS}=B);
+  layoutSig=signature();PER=B.list&&format()||12;COLS=FORMATS[PER];
   CARDS=B.raw.trim().split("\n").map(l=>{const [s,code,name,team,rk,yr,sub]=l.split("~");const sec=+s;const t=team===undefined||team===""?null:+team;return{sec,code,name:name||"",team:t,rk:rk==="R",yr:yr||"",sub:sub||"",key:B.prefix+sec+"|"+code}});
   {const seen={};CARDS.forEach(c=>{if(seen[c.key]){seen[c.key]++;c.key+="#"+seen[c.key]}else seen[c.key]=1})}
+  if(B.list&&!optionalOn())CARDS=CARDS.filter(c=>c.sec!==B.optional);
   BASE=CARDS.filter(c=>c.sec<=1);INS=CARDS.filter(c=>c.sec>=2&&c.sec<=B.insTo);HITS=CARDS.filter(c=>c.sec>B.insTo);
-  SLOTS=new Array(SIDES*PER).fill(null);let pos=0; // card per pocket index
+  SLOTS=B.list?[]:new Array(480).fill(null);let pos=0; // card per pocket index
   BASE.forEach(c=>{SLOTS[pos++]=c});
   for(const s of BINDER_SETS){if(pos%COLS)pos+=COLS-pos%COLS;for(const c of INS.filter(c=>c.sec===s))SLOTS[pos++]=c}
+  if(B.list)SLOTS=Array.from(SLOTS,c=>c||null);
+  SIDES=B.list?Math.ceil(SLOTS.length/PER):40;
   SIDE_OF={};SLOTS.forEach((c,i)=>{if(c)SIDE_OF[c.key]=i});
   document.documentElement.dataset.binder=B.id;document.title="Binder · "+B.name;
   $("eyebrow").textContent=B.eyebrow;$("gBaseN").textContent=B.baseN;$("gSlots").textContent=SLOTS.filter(Boolean).length;$("noteBinder").textContent=B.note;
+  $("sub").textContent=!B.list?"Vault X 12-pocket Exo-Tec · 20 bladen · 480 vakken":format()?`${PER} vakken per pagina · ${SIDES} pagina's`:"Binderformaat nog niet gekozen";
+  $("gUnit").textContent=B.list?"kaarten":"in de map";$("gHitsWrap").hidden=!!B.list;
+  $("tabsMain").hidden=!!B.list;$("tabsList").hidden=!B.list;$("options").hidden=!B.list;$(B.list?"options":"controls").append(...["dupMode","resMode","saleMode","copyMiss","copySale"].map($));$("clubs").classList.toggle("scroll",!!B.list);
+  $("f-miss").textContent=B.list?"Nog nodig":"Mist nog";
+  $("noteLayout").textContent=B.list?"Kies bij \"Vakken per pagina\" een formaat om te zien op welke pagina en in welk vak een kaart komt. Een pagina is één kant van een blad, de vakken tellen van linksboven naar rechtsonder en elke set begint op een nieuwe rij.":LAYOUT_NOTE;
   document.querySelectorAll(".binders [data-binder]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.binder===B.id))}
-const sideLabel=i=>`Blad ${Math.floor(i/2)+1} ${i%2?"achter":"voor"}`;
+const LAYOUT_NOTE=document.getElementById("noteLayout").textContent;
+const sideLabel=i=>B.list?`Pagina ${i+1}`:`Blad ${Math.floor(i/2)+1} ${i%2?"achter":"voor"}`;
 
 let owned={};
-let state={tab:"base",f:"all",q:"",club:null,dup:false,res:false,sale:false,binder:"pl"};
+let state={tab:"base",f:"all",q:"",club:null,dup:false,res:false,sale:false,binder:"pl",view:"list"};
 const $=id=>document.getElementById(id);
-try{const p=JSON.parse(localStorage.getItem("binder-ui")||"{}");if(p.tab)state.tab=p.tab;if(p.f)state.f=p.f;if(BINDERS[p.binder])state.binder=p.binder}catch(e){}
-function saveUi(){try{localStorage.setItem("binder-ui",JSON.stringify({tab:state.tab,f:state.f,binder:state.binder}))}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem("binder-ui")||"{}");if(p.tab)state.tab=p.tab;if(p.f)state.f=p.f;if(BINDERS[p.binder])state.binder=p.binder;if(p.view==="pages")state.view="pages"}catch(e){}
+function saveUi(){try{localStorage.setItem("binder-ui",JSON.stringify({tab:state.tab,f:state.f,binder:state.binder,view:state.view}))}catch(e){}}
 const teamOf=c=>c.team==null?null:TEAMS[c.team];
 const cnt=c=>owned[c.key]||0;
 const RES="@", res=c=>!cnt(c)&&!!owned[RES+c.key];
 const SALE="$", sale=c=>cnt(c)>0&&!!owned[SALE+c.key];
 // te koop: alle dubbelen (alles boven het eerste exemplaar), plus kaarten met een €-merkje (dan ook het laatste exemplaar)
 const nSale=c=>sale(c)?cnt(c):Math.max(0,cnt(c)-1), forSale=c=>nSale(c)>0;
+const NOTE="#";
+let NOTES={},lastNote={};
+function readNotes(){NOTES={};for(const k in owned)if(k[0]===NOTE){const i=k.indexOf("=");if(i>0)NOTES[k.slice(1,i)]=k.slice(i+1)}}
+function writeNote(key,text){const next=text?NOTE+key+"="+text:"",start=NOTE+key+"=";
+  Object.keys(owned).filter(k=>k.startsWith(start)&&k!==next).forEach(k=>{delete owned[k];queue({t:"owned",k,n:0})});
+  if(next&&!owned[next]){owned[next]=1;queue({t:"owned",k:next,n:1})}
+  readNotes()}
+function syncNote(key,before,after){if(before&&!after){lastNote[key]=NOTES[key]||"";writeNote(key,"")}
+  else if(!before&&after&&lastNote[key]){writeNote(key,lastNote[key]);lastNote[key]=""}}
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 function matches(c){
   if(state.f==="miss"&&(cnt(c)||res(c)))return false;
@@ -2308,11 +2745,11 @@ function matches(c){
   if(state.q){const q=state.q.toLowerCase(),t=teamOf(c);
     if(!(c.name.toLowerCase().includes(q)||c.code.toLowerCase()===q||(q.length>1&&c.code.toLowerCase().includes(q))||(t&&(t[0].toLowerCase().includes(q)||t[1].toLowerCase()===q))))return false}
   return true}
-function surname(n){if(!n)return"Dual Auto";if(n==="Son Heung-min")return"Son";if(n==="Juan Pablo Ángel")return"Ángel";
+function surname(n){if(!n)return"Dual Auto";if(n==="Son Heung-min")return"Son";if(n==="Juan Pablo Ángel")return"Ángel";if(n==="Vini Jr.")return"Vini Jr.";
   const w=n.split(" ");if(w.length===1)return n;
   const pi=w.findIndex((x,i)=>i>0&&/^(van|de|der|da|di|De|Van|Mac)$/.test(x));
   return pi>0?w.slice(pi).join(" "):w.slice(1).join(" ")}
-function first(n){if(!n)return"";if(n==="Son Heung-min")return"Heung-min";const w=n.split(" ");return w.length>1?w[0]:""}
+function first(n){if(!n)return"";if(n==="Son Heung-min")return"Heung-min";if(n==="Vini Jr.")return"";const w=n.split(" ");return w.length>1?w[0]:""}
 // deterministic per-card variation (hair shape, pose) from the name
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 
@@ -2366,17 +2803,19 @@ function cardSVG(c){
 const CLOCK='<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6 3.6V6l1.7 1.1" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHECK='<svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.6 3.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function pocketHTML(c){const t=teamOf(c), n=cnt(c), nm=c.name||"Dual autograph";
-  if(n){return `<button class="pocket" data-k="${esc(c.key)}" aria-pressed="true" aria-label="${esc(c.code)} ${esc(nm)}, heb ik${sale(c)?", te koop":""}">${cardSVG(c)}${sale(c)?'<span class="badge sale">€</span>':""}<span class="badge${n>1?" dup":""}">${n>1?"×"+n:CHECK}</span></button>`}
+  if(n){return `<button class="pocket" data-k="${esc(c.key)}" aria-pressed="true" aria-label="${esc(c.code)} ${esc(nm)}, heb ik${sale(c)?", te koop":""}">${cardSVG(c)}${sale(c)?'<span class="badge sale">€</span>':""}<span class="badge${n>1?" dup":""}">${n>1?"×"+n:CHECK}</span>${NOTES[c.key]?`<span class="vtag">${esc(NOTES[c.key])}</span>`:""}</button>`}
   const f=first(nm), s=c.name?surname(nm):nm, r=res(c);
   return `<button class="pocket" data-k="${esc(c.key)}" aria-pressed="false" aria-label="${esc(c.code)} ${esc(nm)}, ${r?"besteld":"mist nog"}" style="--c:${t?t[2]:"var(--faint)"}">${r?`<span class="badge res">${CLOCK}</span>`:""}<span class="slot${r?" res":""}"><span class="no">${esc(c.code)}</span><span><span class="nm">${f?esc(f):""}<b>${esc(s)}</b></span><span class="tm">${t?`<i></i>${t[1]}`:""}${c.rk?'<span class="rc">RC</span>':""}</span></span></span></button>`}
 
+const percent=(n,total)=>(n===total?100:Math.min(99,Math.round(n/total*100)))+"%";
 function renderStats(){
   const b=BASE.filter(cnt).length,i=INS.filter(cnt).length,h=HITS.filter(cnt).length,bind=SLOTS.filter(c=>c&&cnt(c)).length;
   $("gBase").textContent=b;const slots=SLOTS.filter(Boolean).length;$("gSlots").textContent=slots;$("gBar").style.width=(bind/slots*100)+"%";$("gIns").textContent=i+"/"+INS.length;$("gHits").textContent=h;const rs=CARDS.filter(res).length;const sl=CARDS.reduce((t,c)=>t+nSale(c),0);$("gSale").textContent=sl;$("gSaleWrap").hidden=!sl;$("gRes").textContent=rs;$("gResWrap").hidden=!rs;$("gBind").textContent=bind;
   $("tcBase").textContent=b+"/"+B.baseN;$("tcIns").textContent=i+"/"+INS.length;$("tcHits").textContent=h?h:"";
+  if(B.list)$("gUnit").textContent="kaarten · "+percent(bind,slots);
 }
 function renderClubs(){
-  $("clubs").innerHTML=TEAMS.map((t,ix)=>{const cs=BASE.filter(c=>c.team===ix),n=cs.filter(cnt).length;
+  $("clubs").innerHTML=TEAMS.map((t,ix)=>{const cs=(B.list?CARDS:BASE).filter(c=>c.team===ix),n=cs.filter(cnt).length;
     return `<button class="club${n===cs.length?" full":""}" data-club="${ix}" aria-pressed="${state.club===ix}" style="--c:${t[2]}" title="${esc(t[0])}"><span class="sw"></span>${t[1]}<span class="n">${n}/${cs.length}</span></button>`}).join("");
 }
 function renderPlan(){
@@ -2385,20 +2824,21 @@ function renderPlan(){
   for(let s=0;s<SIDES;s++){const cs=SLOTS.slice(s*PER,s*PER+PER).filter(Boolean);const secs=[...new Set(cs.map(c=>c.sec<=1?1:c.sec))];
     if(!cs.length){strip+=`<i class="vacant" title="${sideLabel(s)}: leeg"></i>`;continue}
     const main=secs[0],col=main===1?"#15171b":setColor(main),fill=cs.length/PER;
-    strip+=`<i class="${fill<1?"half":""}" style="--pc:${col};--p:${Math.round(fill*100)}%" title="${sideLabel(s)}: ${secs.map(x=>SECS[x]).join(" + ")} (${cs.length}/12)"></i>`}
+    strip+=`<i class="${fill<1?"half":""}" style="--pc:${col};--p:${Math.round(fill*100)}%" title="${sideLabel(s)}: ${secs.map(x=>SECS[x]).join(" + ")} (${cs.length}/${PER})"></i>`}
   for(const s of [1,...BINDER_SETS]){const idx=SLOTS.map((c,i)=>c&&(c.sec<=1?1:c.sec)===s?i:-1).filter(i=>i>=0);if(!idx.length)continue;
     const a=Math.floor(idx[0]/PER),b=Math.floor(idx[idx.length-1]/PER);
     legend+=`<span><b style="--pc:${s===1?"#15171b":setColor(s)}"></b>${s===1?"Basisset #1–"+B.baseN:esc(SECS[s])} <em>· ${a===b?sideLabel(a):sideLabel(a)+" t/m "+sideLabel(b)}</em></span>`}
   const used=SLOTS.filter(Boolean).length;
-  $("plan").innerHTML=`<h2>Vulplan</h2><p>${used} van 480 vakken gebruikt, ${480-used} over. Elke set begint op een nieuwe rij; een rij is 4 vakken.</p><div class="strip">${strip}</div><div class="legend">${legend}<span><b style="--pc:var(--line)"></b>leeg</span></div>`;
+  $("plan").innerHTML=`<h2>Vulplan</h2><p>${B.list?`${used} kaarten op ${SIDES} pagina's van ${PER} vakken.`:`${used} van 480 vakken gebruikt, ${480-used} over.`} Elke set begint op een nieuwe rij; een rij is ${COLS} vakken.</p><div class="strip">${strip}</div><div class="legend">${legend}<span><b style="--pc:var(--line)"></b>leeg</span></div>`;
 }
 function renderBinder(){
   const el=$("binder"), plain=state.f==="all"&&!state.q&&state.club==null;
-  if(plain){let html="";
-    for(let s=0;s<SIDES;s++){const cells=SLOTS.slice(s*PER,s*PER+PER);const cs=cells.filter(Boolean);if(!cs.length)continue;
+  el.style.gridTemplateColumns=COLS===4?"":`repeat(auto-fill,minmax(min(100%,${COLS*105}px),1fr))`;
+  if(plain||B.list){let html="";
+    for(let s=0;s<SIDES;s++){const cells=SLOTS.slice(s*PER,s*PER+PER);while(cells.length<PER)cells.push(null);const cs=cells.filter(Boolean);if(!cs.length||!plain&&!cs.some(matches))continue;
       const h=cs.filter(cnt).length,secs=[...new Set(cs.map(c=>c.sec<=1?"Basisset":SECS[c.sec]))];
-      html+=`<div class="sheet${h===cs.length?" done":""}"><h3><span><b>${sideLabel(s)}</b> · ${secs.map(esc).join(" + ")} · ${esc(cs[0].code)}–${esc(cs[cs.length-1].code)}</span><span>${h}/${cs.length}</span></h3><div class="grid12">${cells.map(c=>c?pocketHTML(c):'<span class="blank"></span>').join("")}</div></div>`}
-    el.innerHTML=html;return}
+      html+=`<div class="sheet${h===cs.length?" done":""}"><h3><span><b>${sideLabel(s)}</b> · ${secs.map(esc).join(" + ")} · ${esc(cs[0].code)}–${esc(cs[cs.length-1].code)}</span><span>${h}/${cs.length}</span></h3><div class="grid12"${COLS===4?"":` style="grid-template-columns:repeat(${COLS},minmax(0,1fr))"`}>${cells.map(c=>c&&(plain||matches(c))?pocketHTML(c):'<span class="blank"></span>').join("")}</div></div>`}
+    el.innerHTML=html||'<div class="empty">Geen kaarten met dit filter.</div>';return}
   const vis=SLOTS.filter(c=>c&&matches(c));
   if(!vis.length){el.innerHTML='<div class="empty">Geen kaarten met dit filter.</div>';return}
   let html="";for(let i=0;i<vis.length;i+=PER){const cs=vis.slice(i,i+PER),h=cs.filter(cnt).length;
@@ -2412,10 +2852,39 @@ function setsHTML(list,from,to,box){
     const where=SIDE_OF[all[0].key]!=null?` · <b>${sideLabel(Math.floor(SIDE_OF[all[0].key]/PER))}</b>`:(s<=B.insTo?" · toploaders":"");
     html+=`<details class="set${n===all.length?" done":""}" data-s="${s}"${open.has(String(s))||filtered?" open":""}><summary><span class="chip" style="--sc:${setColor(s)}"></span><div><div class="st">${esc(SECS[s])}</div><div class="meta">${all.length} kaarten · ${esc(pre)}${where}</div></div><div class="right"><span class="cnt">${n}/${all.length}</span><span class="track"><i style="width:${n/all.length*100}%"></i></span></div></summary><div class="cardgrid">${vis.map(pocketHTML).join("")}</div></details>`}
   return html||'<div class="empty">Geen kaarten met dit filter.</div>'}
+function rowHTML(c){const t=teamOf(c),n=cnt(c),note=NOTES[c.key],i=SIDE_OF[c.key];
+  const place=format()&&i!=null?` · pagina ${Math.floor(i/PER)+1}, vak ${i%PER+1}`:"";
+  return `<div class="row"><button type="button" class="tick" role="checkbox" data-k="${esc(c.key)}" aria-checked="${!!n}" aria-label="Heb ik: ${esc(c.code)} ${esc(c.name)}, ${esc(t[0])}" style="--c:${t[2]}"><span class="box">${n?CHECK:""}</span><span class="no">${esc(c.code)}</span><span class="who"><span><b>${esc(c.name)}</b>${c.rk?'<span class="rc">RC</span>':""}</span><small><i></i>${esc(t[0])}${place}</small></span>${n>1?`<span class="tag">×${n}</span>`:""}${res(c)?'<span class="tag res">Besteld</span>':""}${sale(c)?'<span class="tag sale">Te koop</span>':""}</button>${n?`<button type="button" class="ver${note?" filled":""}" data-note="${esc(c.key)}" aria-label="Versie van ${esc(c.code)} ${esc(c.name)}${note?": "+esc(note):""}">${note?esc(note):"+ versie"}</button>`:""}</div>`}
+function renderList(){const box=$("listSets"),filtered=state.q||state.club!=null||state.f!=="all";
+  const open=box.childElementCount?new Set([...box.querySelectorAll("details[open]")].map(d=>d.dataset.s)):new Set(["1"]);let html="";
+  for(let s=1;s<SECS.length;s++){const all=CARDS.filter(c=>c.sec===s);if(!all.length)continue;const vis=all.filter(matches);if(filtered&&!vis.length)continue;
+    const n=all.filter(cnt).length,rookies=all.filter(c=>c.rk).length;
+    html+=`<details class="set${n===all.length?" done":""}" data-s="${s}"${open.has(String(s))||filtered?" open":""}><summary><span class="chip" style="--sc:${s===1?"var(--ink)":setColor(s)}"></span><div><div class="st">${esc(SECS[s])}</div><div class="meta">${all.length} kaarten${rookies?` · ${rookies} rookies`:""}${format()?` · <b>vanaf pagina ${Math.floor(SIDE_OF[all[0].key]/PER)+1}</b>`:""}</div></div><div class="right"><span class="cnt">${n}/${all.length} · ${percent(n,all.length)}</span><span class="track"><i style="width:${n/all.length*100}%"></i></span></div></summary><div class="rows"><div class="row head"><span class="hb">Heb ik</span><span class="hn">Nr.</span><span>Speler en club</span><span class="hv">Versie</span></div>${vis.map(rowHTML).join("")}</div></details>`}
+  box.innerHTML=html||'<div class="empty">Geen kaarten met dit filter.</div>'}
+function renderListBinder(){const pages=state.view==="pages";
+  ["base","ins","hits"].forEach(t=>{$("v-"+t).hidden=!(pages&&t==="base")});$("v-list").hidden=pages;$("clubs").hidden=false;
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===state.view));
+  document.querySelectorAll("[data-per]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.per===format()));
+  $("optSet").setAttribute("aria-pressed",optionalOn());$("optSet").textContent=SECS[B.optional]+(optionalOn()?": aan":": uit");
+  renderClubs();$("plan").hidden=!format();
+  if(!pages)renderList();
+  else if(format()){renderPlan();renderBinder()}
+  else $("binder").innerHTML='<div class="empty">Kies hierboven hoeveel vakken een pagina heeft.</div>'}
+function setConfig(name,n){const k=CFG+B.id+":"+name;if(n)owned[k]=n;else delete owned[k];render();saveLocal();queue({t:"owned",k,n})}
+document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>setConfig("per",+b.dataset.per));
+$("optSet").onclick=()=>setConfig("optional",optionalOn()?0:1);
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{state.view=b.dataset.view;saveUi();render()});
+let noteKey=null;
+function openNote(key){const c=CARDS.find(x=>x.key===key);if(!c)return;noteKey=key;$("noteTitle").textContent=c.code+" "+c.name;$("noteIn").value=NOTES[key]||"";$("noteBox").showModal();$("noteIn").focus()}
+$("noteCancel").onclick=()=>$("noteBox").close();
+$("noteForm").addEventListener("submit",e=>{e.preventDefault();if(owned[noteKey])writeNote(noteKey,$("noteIn").value.trim());$("noteBox").close();render();saveLocal()});
 function render(){
+  readNotes();if(signature()!==layoutSig)loadBinder(B.id);
   renderStats();
+  document.querySelectorAll(".controls .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.f));
+  if(B.list){renderListBinder();return}
+  $("v-list").hidden=true;$("plan").hidden=false;$("clubs").hidden=state.tab!=="base";
   ["base","ins","hits"].forEach(t=>{$("v-"+t).hidden=state.tab!==t;$("tab-"+t).setAttribute("aria-selected",state.tab===t)});
-  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.f));
   if(state.tab==="base"){renderClubs();renderPlan();renderBinder()}
   else if(state.tab==="ins"){const b=$("insSets");b.innerHTML=setsHTML(INS,2,B.insTo,b)}
   else{const b=$("hitSets");b.innerHTML=setsHTML(HITS,B.insTo+1,SECS.length-1,b)}
@@ -2435,7 +2904,8 @@ function queue(op){pending.push(op);saveLocal();flush()}
 let flushing=false;
 async function flush(){if(flushing||!session||!pending.length)return;flushing=true;setSync(true,"Opslaan…");
   try{while(pending.length){const op=pending[0];
-      if(op.t==="owned"){if(op.n>0){const {error}=await sb.from("owned").upsert({key:op.k,count:op.n,updated_at:new Date().toISOString()});if(error)throw error}
+      if(op.t==="owned"){if(op.n>0){const {error}=await sb.from("owned").upsert({key:op.k,count:op.n,updated_at:new Date().toISOString()});
+          if(error&&(op.k[0]===NOTE||op.k[0]===CFG)&&/^2[23]/.test(error.code||"")){delete owned[op.k];render();toast("De database weigert deze notitie of instelling")}else if(error)throw error}
         else{const {error}=await sb.from("owned").delete().eq("key",op.k);if(error)throw error}}
       pending.shift();saveLocal()}
     setSync(true,"Gesynchroniseerd")}
@@ -2446,7 +2916,7 @@ function toggleRes(key){if(owned[key]){toast("Die heb je al");return}
   const on=!owned[RES+key];if(on)owned[RES+key]=1;else delete owned[RES+key];render();saveLocal();queue({t:"owned",k:RES+key,n:on?1:0})}
 function toggleSale(key,sold){const n=owned[key]||0;if(!n){toast("Die heb je niet");return}
   if(sold){const marked=!!owned[SALE+key];if(n<2&&!marked){toast("Staat niet te koop");return}
-    const m=n-1;if(m)owned[key]=m;else delete owned[key];const clr=marked&&!m;if(clr)delete owned[SALE+key];
+    const m=n-1;if(m)owned[key]=m;else delete owned[key];const clr=marked&&!m;if(clr)delete owned[SALE+key];syncNote(key,n,m);
     render();saveLocal();queue({t:"owned",k:key,n:m});if(clr)queue({t:"owned",k:SALE+key,n:0});toast("Verkocht, één eraf");return}
   const on=!owned[SALE+key];if(on)owned[SALE+key]=1;else delete owned[SALE+key];render();saveLocal();queue({t:"owned",k:SALE+key,n:on?1:0})}
 function toggle(key,dec){if(state.sale)return toggleSale(key,dec);if(state.res){if(!dec)toggleRes(key);return}
@@ -2455,12 +2925,15 @@ function toggle(key,dec){if(state.sale)return toggleSale(key,dec);if(state.res){
   if(m)owned[key]=m;else delete owned[key];
   const clr=m&&owned[RES+key];if(clr)delete owned[RES+key];
   const clrS=!m&&owned[SALE+key];if(clrS)delete owned[SALE+key];
+  syncNote(key,n,m);
   render();saveLocal();queue({t:"owned",k:key,n:m});if(clr)queue({t:"owned",k:RES+key,n:0});if(clrS)queue({t:"owned",k:SALE+key,n:0})}
 
 // full load + realtime
-async function loadAll(){const o=await sb.from("owned").select("key,count");
-  if(o.error){setSync(false,"Kan niet laden: "+o.error.message);return}
-  const next={};o.data.forEach(r=>next[r.key]=r.count);
+async function loadAll(){const rows=[];
+  for(let from=0;;from+=1000){const o=await sb.from("owned").select("key,count").order("key").range(from,from+999);
+    if(o.error){setSync(false,"Kan niet laden: "+o.error.message);return}
+    rows.push(...o.data);if(o.data.length<1000)break}
+  const next={};rows.forEach(r=>next[r.key]=r.count);
   pending.forEach(op=>{if(op.t==="owned"){if(op.n)next[op.k]=op.n;else delete next[op.k]}});owned=next;
   saveLocal();render();setSync(true,"Gesynchroniseerd");flush()}
 function subscribe(){sb.channel("binder")
@@ -2468,13 +2941,14 @@ function subscribe(){sb.channel("binder")
   .subscribe()}
 
 document.addEventListener("click",e=>{
+  const nb=e.target.closest("[data-note]");if(nb)return openNote(nb.dataset.note);
   const k=e.target.closest("[data-k]");if(k)return toggle(k.dataset.k,false);const cl=e.target.closest("[data-club]");if(cl){const ix=+cl.dataset.club;state.club=state.club===ix?null:ix;render()}});
 document.addEventListener("contextmenu",e=>{const el=e.target.closest("[data-k]");if(el){e.preventDefault();toggle(el.dataset.k,true)}});
 let lp=null;document.addEventListener("touchstart",e=>{const el=e.target.closest("[data-k]");if(!el)return;lp=setTimeout(()=>{lp="fired";toggle(el.dataset.k,true)},550)},{passive:true});
 document.addEventListener("touchend",e=>{if(lp==="fired")e.preventDefault();clearTimeout(lp);lp=null});
 document.addEventListener("touchmove",()=>{clearTimeout(lp);lp=null},{passive:true});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;saveUi();render()});
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{state.f=b.dataset.f;saveUi();render()});
+document.querySelectorAll("#tabsMain .tab").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;saveUi();render()});
+document.querySelectorAll(".controls .seg button").forEach(b=>b.onclick=()=>{state.f=b.dataset.f;saveUi();render()});
 let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();render()},120)});
 function setMode(m){const on=!state[m];state.dup=state.res=state.sale=false;state[m]=on;
   [["dup","dupMode"],["res","resMode"],["sale","saleMode"]].forEach(([k,id])=>$(id).setAttribute("aria-pressed",state[k]));
@@ -2514,8 +2988,8 @@ $("pwForm").addEventListener("submit",async e=>{e.preventDefault();$("pwBtn").di
   $("pwBox").hidden=true;toast("Wachtwoord ingesteld")});
 $("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
 function showLogin(on){$("login").hidden=!on;$("logout").hidden=on;$("setPw").hidden=on;if(on)$("pwBox").hidden=true}
-loadBinder(state.binder);loadLocal();render();setSync(false,"Verbinden…");
-document.querySelectorAll(".binders [data-binder]").forEach(b=>b.onclick=()=>{if(state.binder===b.dataset.binder)return;state.binder=b.dataset.binder;state.club=null;state.q="";$("q").value="";saveUi();loadBinder(state.binder);render();window.scrollTo({top:0})});
+loadLocal();loadBinder(state.binder);render();setSync(false,"Verbinden…");
+document.querySelectorAll(".binders [data-binder]").forEach(b=>b.onclick=()=>{if(state.binder===b.dataset.binder)return;state.binder=b.dataset.binder;state.club=null;state.q="";$("q").value="";lastNote={};saveUi();loadBinder(state.binder);render();window.scrollTo({top:0})});
 // Supabase-aanroepen niet direct in deze callback doen: dat kan de auth-lock blokkeren.
 let subscribed=false;
 sb.auth.onAuthStateChange((ev,s)=>{session=s;setTimeout(()=>{
