@@ -208,8 +208,8 @@ dialog.note-box::backdrop{background:rgba(0,0,0,.5)}
       <button class="tab" role="tab" id="tab-hits" aria-selected="false" data-tab="hits">Hits<small id="tcHits"></small></button>
     </nav>
     <nav class="tabs" role="tablist" id="tabsList" hidden>
-      <button class="tab" role="tab" data-view="list" aria-selected="true">Lijst</button>
-      <button class="tab" role="tab" data-view="pages" aria-selected="false">Pagina's</button>
+      <button class="tab" role="tab" data-view="pages" aria-selected="true">Map</button>
+      <button class="tab" role="tab" data-view="list" aria-selected="false">Lijst</button>
     </nav>
   </div>
 
@@ -2716,10 +2716,10 @@ const LAYOUT_NOTE=document.getElementById("noteLayout").textContent;
 const sideLabel=i=>B.list?`Pagina ${i+1}`:`Blad ${Math.floor(i/2)+1} ${i%2?"achter":"voor"}`;
 
 let owned={};
-let state={tab:"base",f:"all",q:"",club:null,dup:false,res:false,sale:false,binder:"pl",view:"list"};
+let state={tab:"base",f:"all",q:"",club:null,dup:false,res:false,sale:false,binder:"pl",view:"pages"};
 const $=id=>document.getElementById(id);
-try{const p=JSON.parse(localStorage.getItem("binder-ui")||"{}");if(p.tab)state.tab=p.tab;if(p.f)state.f=p.f;if(BINDERS[p.binder])state.binder=p.binder;if(p.view==="pages")state.view="pages"}catch(e){}
-function saveUi(){try{localStorage.setItem("binder-ui",JSON.stringify({tab:state.tab,f:state.f,binder:state.binder,view:state.view}))}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem("binder-ui")||"{}");if(p.tab)state.tab=p.tab;if(p.f)state.f=p.f;if(BINDERS[p.binder])state.binder=p.binder;if(p.mapView==="list")state.view="list"}catch(e){}
+function saveUi(){try{localStorage.setItem("binder-ui",JSON.stringify({tab:state.tab,f:state.f,binder:state.binder,mapView:state.view}))}catch(e){}}
 const teamOf=c=>c.team==null?null:TEAMS[c.team];
 const cnt=c=>owned[c.key]||0;
 const RES="@", res=c=>!cnt(c)&&!!owned[RES+c.key];
