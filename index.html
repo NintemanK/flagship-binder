@@ -230,8 +230,8 @@ dialog.note-box::backdrop{background:rgba(0,0,0,.5)}
   </div>
 
   <div class="options" id="options" hidden>
-    <span id="perLabel">Vakken per pagina</span>
-    <div class="seg" role="group" aria-labelledby="perLabel">
+    <span id="perLabel" hidden>Vakken per pagina</span>
+    <div class="seg" hidden role="group" aria-labelledby="perLabel">
       <button type="button" data-per="0" aria-pressed="true">Nog geen</button>
       <button type="button" data-per="4" aria-pressed="false">4</button>
       <button type="button" data-per="9" aria-pressed="false">9</button>
@@ -2673,7 +2673,7 @@ const BL={id:"bl",name:"Bundesliga",eyebrow:"Topps Flagship · Bundesliga 2026/2
   FOIL:{"8": "silver", "9": "gold", "19": "gold", "18": "black"}, gold:[], black:[18, 28],
   BINDER_SETS:[2,3,4,5,6,7,8,17],
   note:"In de map: basisset, Matchwinner, Global Gladiators, Beast Mode, Stars of the Bundesliga, Vision, On Fire, Chrome Icons en Diamond Rookies. Wat ontbreekt koop ik los bij. De overige inserts verzamel ik niet en horen in toploaders."};
-const MC={id:"mc",list:true,name:"Merlin UCC",eyebrow:"Topps Merlin · UEFA Club Competitions 2025/26",short:"Merlin UCC 25/26",prefix:"mc:",raw:RAW_MC,baseN:200,insTo:6,optional:6,
+const MC={id:"mc",list:true,name:"Merlin UCC",eyebrow:"Topps Merlin · UEFA Club Competitions 2025/26",short:"Merlin UCC 25/26",prefix:"mc:",raw:RAW_MC,per:9,baseN:200,insTo:6,optional:6,
   SECS:["","Base","Enchanting","Mystic Nights","Ageless Alchemy","National Heroes","Merlin's Gamers"],
   TEAMS:[["AC Milan", "ACM", "#c8102e"], ["Arsenal FC", "ARS", "#e0202b"], ["AS Monaco", "ASM", "#d8232a"], ["Atlético de Madrid", "ATM", "#cb3524"], ["Bayer 04 Leverkusen", "B04", "#e32221"], ["Borussia Dortmund", "BVB", "#f2c500"], ["Chelsea FC", "CHE", "#1c4fb0"], ["Club Brugge", "BRU", "#1f6fb5"], ["Crystal Palace", "CRY", "#2f58a8"], ["F.C. Copenhagen", "FCK", "#2a5caa"], ["FC Barcelona", "BAR", "#a50044"], ["FC Bayern München", "FCB", "#dc052d"], ["FC Internazionale Milano", "INT", "#1a56a6"], ["FC Kairat Almaty", "KAI", "#e3b800"], ["FC Salzburg", "RBS", "#d2143a"], ["FC Shakhtar Donetsk", "SHK", "#f07c00"], ["FK Crvena Zvezda", "CZV", "#d4141c"], ["Galatasaray A.Ş.", "GAL", "#b3202c"], ["GNK Dinamo", "DIN", "#1d4f9e"], ["Juventus", "JUV", "#2a2a2a"], ["Liverpool FC", "LIV", "#c8102e"], ["Manchester City", "MCI", "#5aa6d9"], ["Manchester United", "MUN", "#d9291c"], ["Paris Saint-Germain", "PSG", "#1f3f77"], ["RC Strasbourg Alsace", "RCS", "#1b8fd0"], ["Real Madrid C.F.", "RMA", "#b8962e"], ["SC Braga", "SCB", "#cc2229"], ["Shamrock Rovers FC", "SHR", "#1d8a4a"], ["SSC Napoli", "NAP", "#1a8fd6"], ["VfB Stuttgart", "VFB", "#e32219"]],
   KITS:[["#c8102e", "#ffffff", "plain", "#540613"], ["#e0202b", "#ffffff", "plain", "#5e0d12"], ["#d8232a", "#ffffff", "plain", "#5a0e11"], ["#cb3524", "#ffffff", "plain", "#55160f"], ["#e32221", "#ffffff", "plain", "#5f0e0d"], ["#f2c500", "#ffffff", "plain", "#655200"], ["#1c4fb0", "#ffffff", "plain", "#0b2149"], ["#1f6fb5", "#ffffff", "plain", "#0d2e4c"], ["#2f58a8", "#ffffff", "plain", "#132446"], ["#2a5caa", "#ffffff", "plain", "#112647"], ["#a50044", "#ffffff", "plain", "#45001c"], ["#dc052d", "#ffffff", "plain", "#5c0212"], ["#1a56a6", "#ffffff", "plain", "#0a2445"], ["#e3b800", "#ffffff", "plain", "#5f4d00"], ["#d2143a", "#ffffff", "plain", "#580818"], ["#f07c00", "#ffffff", "plain", "#643400"], ["#d4141c", "#ffffff", "plain", "#59080b"], ["#b3202c", "#ffffff", "plain", "#4b0d12"], ["#1d4f9e", "#ffffff", "plain", "#0c2142"], ["#2a2a2a", "#ffffff", "plain", "#111111"], ["#c8102e", "#ffffff", "plain", "#540613"], ["#5aa6d9", "#ffffff", "plain", "#25455b"], ["#d9291c", "#ffffff", "plain", "#5b110b"], ["#1f3f77", "#ffffff", "plain", "#0d1a31"], ["#1b8fd0", "#ffffff", "plain", "#0b3c57"], ["#b8962e", "#ffffff", "plain", "#4d3f13"], ["#cc2229", "#ffffff", "plain", "#550e11"], ["#1d8a4a", "#ffffff", "plain", "#0c391f"], ["#1a8fd6", "#ffffff", "plain", "#0a3c59"], ["#e32219", "#ffffff", "plain", "#5f0e0a"]],
@@ -2689,7 +2689,7 @@ function setColor(s){if(SETCOL[s])return SETCOL[s];if(B.gold.includes(s))return"
 // ---- binder layout: 40 sides x 12 pockets (4 cols x 3 rows) ----
 let COLS=4, PER=12, SIDES=40, layoutSig="";
 const CFG="%", FORMATS={4:2,9:3,12:4};
-const format=()=>FORMATS[owned[CFG+B.id+":per"]]?owned[CFG+B.id+":per"]:0;
+const format=()=>B.per||(FORMATS[owned[CFG+B.id+":per"]]?owned[CFG+B.id+":per"]:0);
 const optionalOn=()=>!!owned[CFG+B.id+":optional"];
 const signature=()=>B.list?format()+"|"+optionalOn():"";
 function loadBinder(id){B=BINDERS[id]||PL;({SECS,TEAMS,KITS,AUTOS,RELICS,SETCOL,FOIL,BINDER_SETS}=B);
@@ -2710,7 +2710,7 @@ function loadBinder(id){B=BINDERS[id]||PL;({SECS,TEAMS,KITS,AUTOS,RELICS,SETCOL,
   $("gUnit").textContent=B.list?"kaarten":"in de map";$("gHitsWrap").hidden=!!B.list;
   $("tabsMain").hidden=!!B.list;$("tabsList").hidden=!B.list;$("options").hidden=!B.list;$(B.list?"options":"controls").append(...["dupMode","resMode","saleMode","copyMiss","copySale"].map($));$("clubs").classList.toggle("scroll",!!B.list);
   $("f-miss").textContent=B.list?"Nog nodig":"Mist nog";
-  $("noteLayout").textContent=B.list?"Kies bij \"Vakken per pagina\" een formaat om te zien op welke pagina en in welk vak een kaart komt. Een pagina is één kant van een blad, de vakken tellen van linksboven naar rechtsonder en elke set begint op een nieuwe rij.":LAYOUT_NOTE;
+  $("noteLayout").textContent=B.list?"De map heeft 9 vakken per pagina. Een pagina is één kant van een blad, de vakken tellen van linksboven naar rechtsonder en elke set begint op een nieuwe rij.":LAYOUT_NOTE;
   document.querySelectorAll(".binders [data-binder]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.binder===B.id))}
 const LAYOUT_NOTE=document.getElementById("noteLayout").textContent;
 const sideLabel=i=>B.list?`Pagina ${i+1}`:`Blad ${Math.floor(i/2)+1} ${i%2?"achter":"voor"}`;
