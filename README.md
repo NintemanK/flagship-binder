@@ -32,6 +32,9 @@ Open het adres in Chrome, log in met je e-mailadres (link komt per mail), en kie
 - "Kopieer mislijst": de nummers die je nog zoekt, klaar om te plakken.
 - Merlin UCC: lijst per set met vinkjes. "+ versie" bewaart welke parallel je hebt, de map heeft 9 vakken per pagina, "Merlin's Gamers" zet die set aan of uit.
 - Lettertypen staan in `fonts/` (OFL), zodat de app ook offline goed laadt.
+- Weergave: Bladeren toont de map als opengeslagen spread (pijltjestoetsen, swipen, paginakiezer); Overzicht toont alle pagina's onder elkaar. Een vervaagde kaart ontbreekt nog.
+- Op een breed scherm staat links een zijbalk met voortgang per set en per club; tik op een set om naar die pagina te gaan.
+- Lettertypen staan in `fonts/` (OFL), zodat de app ook offline goed laadt.
 - Alles synct direct tussen jullie telefoons. Offline afvinken kan; het wordt verstuurd zodra er verbinding is.
 
 ## Bestanden

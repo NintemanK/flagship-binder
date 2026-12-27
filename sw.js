@@ -1,5 +1,5 @@
 // Service worker: app-schil offline beschikbaar, data altijd via het netwerk.
-const CACHE = "binder-v2";
+const CACHE = "binder-v3";
 const SHELL = ["./", "./index.html", "./config.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./fonts/BigShouldersDisplay.woff", "./fonts/Barlow-400.woff", "./fonts/Barlow-500.woff", "./fonts/Barlow-600.woff", "./fonts/Barlow-700.woff", "./fonts/BarlowCondensed-500.woff", "./fonts/BarlowCondensed-600.woff", "./fonts/BarlowCondensed-700.woff"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
