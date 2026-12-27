@@ -31,6 +31,7 @@ Open het adres in Chrome, log in met je e-mailadres (link komt per mail), en kie
 - "Foto van deze kant": fotografeer een kant van de map recht van boven; de app knipt hem in 12 vakjes. "Bijsnijden" om de randen bij te schuiven.
 - "Kopieer mislijst": de nummers die je nog zoekt, klaar om te plakken.
 - Merlin UCC: lijst per set met vinkjes. "+ versie" bewaart welke parallel je hebt, de map heeft 9 vakken per pagina, "Merlin's Gamers" zet die set aan of uit.
+- Lettertypen staan in `fonts/` (OFL), zodat de app ook offline goed laadt.
 - Alles synct direct tussen jullie telefoons. Offline afvinken kan; het wordt verstuurd zodra er verbinding is.
 
 ## Bestanden
